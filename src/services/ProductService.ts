@@ -6,6 +6,8 @@ export class ProductService {
   private get repo() {
     return AppDataSource.getRepository(Product);
   }
+  //ajustando meios de autorizaxao
+  
 
   /**
    * Returns a paginated list of products.
