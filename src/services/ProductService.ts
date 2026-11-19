@@ -7,6 +7,7 @@ export class ProductService {
     return AppDataSource.getRepository(Product);
   }
   //ajustando meios de autorizaxao
+//esta quase pronto
   
 
   /**
