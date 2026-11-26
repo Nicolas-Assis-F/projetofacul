@@ -25,3 +25,22 @@ export function parsePagination(query: Request["query"]): { page: number; limit:
   const limit = query.limit === undefined ? 10 : positiveInteger(query.limit, 100);
   return { page, limit };
 }
+
+export function parseListQuery(query: Request["query"]): {
+  page: number;
+  limit: number;
+  search?: string;
+} {
+  const pagination = parsePagination(query);
+  if (query.search === undefined) return pagination;
+  if (typeof query.search !== "string") {
+    throw new HttpError(400, "Search must be a single text value");
+  }
+
+  const search = query.search.trim();
+  if (search.length === 0 || search.length > 150) {
+    throw new HttpError(400, "Search must contain between 1 and 150 characters");
+  }
+
+  return { ...pagination, search };
+}

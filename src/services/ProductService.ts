@@ -1,15 +1,12 @@
 import { AppDataSource } from "../config/database";
 import { Product } from "../entities/Product";
 import { PaginatedResult, PaginationParams } from "./UserService";
+import { ILike } from "typeorm";
 
 export class ProductService {
   private get repo() {
     return AppDataSource.getRepository(Product);
   }
-  //ajustando meios de autorizaxao
-//esta quase pronto
-  
-
   /**
    * Returns a paginated list of products.
    *
@@ -19,11 +16,13 @@ export class ProductService {
   async findAll({
     page,
     limit,
+    search,
   }: PaginationParams): Promise<PaginatedResult<Product>> {
     const skip = (page - 1) * limit;
 
     const [data, total] = await this.repo.findAndCount({
       relations: ["productSituation", "productCategory"],
+      where: search ? { name: ILike(`%${search}%`) } : undefined,
       skip,
       take: limit,
       order: { id: "ASC" },

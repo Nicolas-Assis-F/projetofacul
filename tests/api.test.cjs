@@ -13,8 +13,12 @@ test('health and endpoint directory respond', async () => {
   assert.equal((await request('/ready')).status, 503);
   assert.equal((await request('/unknown')).status, 404);
 });
-test('invalid identifiers and pagination are rejected before querying', async () => {
-  for (const path of ['/users/no', '/products/0', '/users/2147483648', '/users?page=abc', '/products?limit=101', '/users?page=1&page=2']) {
+test('invalid identifiers, pagination and search are rejected before querying', async () => {
+  for (const path of [
+    '/users/no', '/products/0', '/users/2147483648', '/users?page=abc',
+    '/products?limit=101', '/users?page=1&page=2', '/users?search=',
+    `/products?search=${'a'.repeat(151)}`, '/users?search=one&search=two',
+  ]) {
     assert.equal((await request('/api/v1' + path)).status, 400, path);
   }
 });

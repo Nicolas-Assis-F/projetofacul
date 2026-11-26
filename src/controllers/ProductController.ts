@@ -1,4 +1,4 @@
-import { parsePagination } from "../middlewares/validateParams";
+import { parseListQuery } from "../middlewares/validateParams";
 import { Request, Response, NextFunction } from "express";
 import { ProductService } from "../services/ProductService";
 
@@ -7,8 +7,8 @@ const productService = new ProductService();
 export class ProductController {
   async index(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const { page, limit } = parsePagination(req.query);
-      const result = await productService.findAll({ page, limit });
+      const { page, limit, search } = parseListQuery(req.query);
+      const result = await productService.findAll({ page, limit, search });
       res.json(result);
     } catch (err) {
       next(err);

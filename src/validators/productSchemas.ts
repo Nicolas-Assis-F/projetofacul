@@ -10,7 +10,3 @@ export const updateProductSchema = createProductSchema.partial().strict().refine
   (data) => Object.keys(data).length > 0,
   { message: "Provide at least one field to update" },
 );
-//ola
-//Vou terminar professor 
-//e os bate estaca
-// si foda falou

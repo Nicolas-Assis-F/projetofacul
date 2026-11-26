@@ -101,14 +101,18 @@ Base URL: `http://localhost:3000/api/v1`
 | PUT    | /products/:id | Update product            |
 | DELETE | /products/:id | Delete product            |
 
-### Pagination Query Parameters
+### List Query Parameters
 
-| Param | Default | Description              |
-| ----- | ------- | ------------------------ |
-| page  | 1       | Page number (≥ 1)        |
-| limit | 10      | Records per page (1–100) |
+| Param  | Default | Description                               |
+| ------ | ------- | ----------------------------------------- |
+| page   | 1       | Page number (≥ 1)                         |
+| limit  | 10      | Records per page (1–100)                  |
+| search | —       | Case-insensitive name search (1–150 chars) |
 
 Example: `GET /api/v1/users?page=2&limit=5`
+
+Search can be combined with pagination, for example:
+`GET /api/v1/products?search=laptop&page=1&limit=5`.
 
 ### Paginated Response Shape
 

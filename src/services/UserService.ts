@@ -1,9 +1,11 @@
 import { AppDataSource } from "../config/database";
 import { User } from "../entities/User";
+import { ILike } from "typeorm";
 
 export interface PaginationParams {
   page: number;
   limit: number;
+  search?: string;
 }
 
 export interface PaginatedResult<T> {
@@ -28,11 +30,13 @@ export class UserService {
   async findAll({
     page,
     limit,
+    search,
   }: PaginationParams): Promise<PaginatedResult<User>> {
     const skip = (page - 1) * limit;
 
     const [data, total] = await this.repo.findAndCount({
       relations: ["situation"],
+      where: search ? { name: ILike(`%${search}%`) } : undefined,
       skip,
       take: limit,
       order: { id: "ASC" },
