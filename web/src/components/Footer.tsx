@@ -17,7 +17,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="container footer__base muted">
-        Programação Web · Centro Universitário Alfredo Nasser · {new Date().getFullYear()}
+        Programação Web II · Centro Universitário Alfredo Nasser · {new Date().getFullYear()}
       </div>
     </footer>
   );

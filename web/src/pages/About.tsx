@@ -15,7 +15,7 @@ export function About() {
   return (
     <div className="container page">
       <header className="page__head page__head--center">
-        <span className="eyebrow">Programação Web</span>
+        <span className="eyebrow">Programação Web II</span>
         <h1>Sobre o projeto</h1>
         <p className="lead">
           O Baião é um sistema de catálogo de produtos com área administrativa. A API segue o diagrama

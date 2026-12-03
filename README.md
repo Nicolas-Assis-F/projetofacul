@@ -1,7 +1,9 @@
 # Baião · Catálogo de Produtos
 
 Sistema web completo com **API REST** (Node.js, Express, TypeScript, TypeORM e PostgreSQL) e **front-end React**,
-seguindo o diagrama de banco de dados da disciplina de Programação Web.
+seguindo o diagrama de banco de dados da disciplina de Programação Web II.
+
+> **Aluno:** Nicolas Assis Ferreira de Jesus · **Professor:** Adriano Baião · Engenharia de Software, Centro Universitário Alfredo Nasser (UNIFAN)
 
 - **Loja pública:** catálogo com busca (ignora acentos), filtros por categoria e situação, ordenação, paginação,
   página de detalhe por *slug* e favoritos.
