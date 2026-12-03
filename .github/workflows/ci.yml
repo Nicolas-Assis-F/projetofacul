@@ -1,4 +1,4 @@
-name: API checks
+name: CI
 on: [push, pull_request]
 jobs:
   test:
@@ -23,9 +23,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
       - run: npm ci
-      - run: npm test
-      - run: npm run migration:run:prod
-      - run: npm run seed:prod
-      - run: npm run seed:prod
-      - run: npm run test:integration
+      - name: Build (API + front-end)
+        run: npm run build
+      - name: Testes unitários
+        run: npm test
+      - name: Migrations e seed (executado 2x para provar idempotência)
+        run: npm run migration:run:prod && npm run seed:prod && npm run seed:prod
+      - name: Testes de integração
+        run: npm run test:integration

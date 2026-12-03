@@ -14,11 +14,19 @@ export class User {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ type: "varchar", length: 150 })
+  @Column({ type: "varchar", length: 255 })
   name!: string;
 
-  @Column({ type: "varchar", length: 200, unique: true })
+  @Column({ type: "varchar", length: 255, unique: true })
   email!: string;
+
+  /** Hash bcrypt da senha. Nunca é retornado pela API (select: false). */
+  @Column({ type: "varchar", length: 255, select: false })
+  password!: string;
+
+  /** Hash SHA-256 do token de recuperação + validade. Nunca é retornado. */
+  @Column({ type: "varchar", length: 255, nullable: true, select: false })
+  recoverPassword!: string | null;
 
   @Column({ type: "int" })
   situationId!: number;

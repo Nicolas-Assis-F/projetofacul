@@ -1,81 +1,49 @@
-import { parseListQuery } from "../middlewares/validateParams";
 import { Request, Response, NextFunction } from "express";
+import { parseListQuery } from "../middlewares/validateParams";
 import { ProductService } from "../services/ProductService";
 
 const productService = new ProductService();
+const NOT_FOUND = { message: "Produto não encontrado" };
 
 export class ProductController {
   async index(req: Request, res: Response, next: NextFunction): Promise<void> {
-    try {
-      const { page, limit, search } = parseListQuery(req.query);
-      const result = await productService.findAll({ page, limit, search });
-      res.json(result);
-    } catch (err) {
-      next(err);
-    }
+    try { res.json(await productService.findAll(parseListQuery(req.query))); }
+    catch (err) { next(err); }
   }
 
   async show(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const product = await productService.findById(Number(req.params.id));
-      if (!product) {
-        res.status(404).json({ message: "Product not found" });
-        return;
-      }
+      if (!product) { res.status(404).json(NOT_FOUND); return; }
       res.json(product);
-    } catch (err) {
-      next(err);
-    }
+    } catch (err) { next(err); }
+  }
+
+  async showBySlug(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const product = await productService.findBySlug(String(req.params.slug).toLowerCase());
+      if (!product) { res.status(404).json(NOT_FOUND); return; }
+      res.json(product);
+    } catch (err) { next(err); }
   }
 
   async store(req: Request, res: Response, next: NextFunction): Promise<void> {
-    try {
-      const { name, productSituationId, productCategoryId } = req.body as {
-        name: string;
-        productSituationId: number;
-        productCategoryId: number;
-      };
-      const product = await productService.create({
-        name,
-        productSituationId,
-        productCategoryId,
-      });
-      res.status(201).json(product);
-    } catch (err) {
-      next(err);
-    }
+    try { res.status(201).json(await productService.create(req.body)); }
+    catch (err) { next(err); }
   }
 
   async update(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const product = await productService.update(
-        Number(req.params.id),
-        req.body,
-      );
-      if (!product) {
-        res.status(404).json({ message: "Product not found" });
-        return;
-      }
+      const product = await productService.update(Number(req.params.id), req.body);
+      if (!product) { res.status(404).json(NOT_FOUND); return; }
       res.json(product);
-    } catch (err) {
-      next(err);
-    }
+    } catch (err) { next(err); }
   }
 
-  async destroy(
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ): Promise<void> {
+  async destroy(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const deleted = await productService.delete(Number(req.params.id));
-      if (!deleted) {
-        res.status(404).json({ message: "Product not found" });
-        return;
-      }
+      if (!(await productService.delete(Number(req.params.id)))) { res.status(404).json(NOT_FOUND); return; }
       res.status(204).send();
-    } catch (err) {
-      next(err);
-    }
+    } catch (err) { next(err); }
   }
 }

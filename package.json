@@ -1,27 +1,34 @@
 {
   "name": "baiao-api",
-  "version": "1.0.0",
-  "description": "RESTful API with Node.js, Express, TypeScript, TypeORM and PostgreSQL",
+  "version": "2.0.0",
+  "description": "Baião — catálogo de produtos: API REST (Node.js, Express, TypeScript, TypeORM, PostgreSQL) + front-end React",
   "main": "dist/server.js",
   "scripts": {
+    "postinstall": "npm --prefix web install --include=dev --no-audit --no-fund",
+    "setup": "npm run build && npm run db:create && npm run migration:run:prod && npm run seed:prod",
     "dev": "node --watch -r ts-node/register src/server.ts",
-    "build": "tsc",
+    "dev:web": "npm --prefix web run dev",
+    "build": "tsc && npm --prefix web run build",
+    "build:api": "tsc",
     "start": "node dist/server.js",
+    "db:create": "node dist/scripts/create-database.js",
     "typeorm": "typeorm-ts-node-commonjs",
     "migration:generate": "npm run typeorm -- migration:generate src/migrations/migration -d src/config/database.ts",
     "migration:run": "npm run typeorm -- migration:run -d src/config/database.ts",
     "migration:revert": "npm run typeorm -- migration:revert -d src/config/database.ts",
     "seed": "ts-node src/seeds/seed.ts",
-    "test": "npm run build && node --test tests/*.test.cjs",
-    "test:integration": "npm run build && node --test tests/integration.cjs",
     "migration:run:prod": "typeorm migration:run -d dist/config/database.js",
     "seed:prod": "node dist/seeds/seed.js",
-    "start:deploy": "npm run migration:run:prod && npm run seed:prod && npm start"
+    "start:deploy": "npm run migration:run:prod && npm run seed:prod && npm start",
+    "test": "tsc && node --test tests/api.test.cjs",
+    "test:integration": "tsc && node --test tests/integration.cjs"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
     "pg": "^8.12.0",
     "reflect-metadata": "^0.2.2",
     "typeorm": "^0.3.20",
@@ -30,12 +37,14 @@
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20.14.10",
+    "@types/pg": "^8.23.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.5.3"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
   }
 }

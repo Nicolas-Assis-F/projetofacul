@@ -10,13 +10,28 @@ import {
 import { ProductSituation } from "./ProductSituation";
 import { ProductCategory } from "./ProductCategory";
 
+/** Converte DECIMAL do PostgreSQL (string) em number na leitura. */
+const decimalTransformer = {
+  to: (value?: number | null) => value,
+  from: (value?: string | null) => (value === null || value === undefined ? value : Number(value)),
+};
+
 @Entity("products")
 export class Product {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ type: "varchar", length: 150 })
+  @Column({ type: "varchar", length: 255 })
   name!: string;
+
+  @Column({ type: "varchar", length: 255, unique: true })
+  slug!: string;
+
+  @Column({ type: "text", nullable: true })
+  description!: string | null;
+
+  @Column({ type: "decimal", precision: 10, scale: 2, default: 0, transformer: decimalTransformer })
+  price!: number;
 
   @Column({ type: "int" })
   productSituationId!: number;
