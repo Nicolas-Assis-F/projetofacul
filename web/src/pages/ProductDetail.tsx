@@ -5,7 +5,7 @@ import { api, ApiError, query } from "../lib/api";
 import { formatDate, formatPrice } from "../lib/format";
 import { useDocumentTitle } from "../lib/hooks";
 import type { Paginated, Product } from "../lib/types";
-import { ProductArt } from "../components/ProductArt";
+import { ProductPhoto } from "../components/ProductPhoto";
 import { Badge } from "../components/Badge";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { ProductCard } from "../components/ProductCard";
@@ -48,7 +48,7 @@ export function ProductDetail() {
       <Link to="/produtos" className="back"><ArrowLeft size={16} /> Voltar aos produtos</Link>
       <article className="detail">
         <div className="detail__media">
-          <ProductArt category={product.productCategory?.name} name={product.name} size="lg" />
+          <ProductPhoto name={product.name} category={product.productCategory?.name} slug={product.slug} imageUrl={product.imageUrl} size="lg" alt={product.name} />
         </div>
         <div className="detail__info">
           <Link to={`/produtos?categoria=${product.productCategoryId}`} className="eyebrow">{product.productCategory?.name}</Link>

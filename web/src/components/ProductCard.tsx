@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../lib/types";
 import { formatPrice } from "../lib/format";
-import { ProductArt } from "./ProductArt";
+import { ProductPhoto } from "./ProductPhoto";
 import { Badge } from "./Badge";
 import { FavoriteButton } from "./FavoriteButton";
 
@@ -10,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link to={`/produto/${product.slug}`} className="card">
       <div className="card__media">
-        <ProductArt category={category} name={product.name} />
+        <ProductPhoto name={product.name} category={category} slug={product.slug} imageUrl={product.imageUrl} alt="" />
         <FavoriteButton id={product.id} label={product.name} />
       </div>
       <div className="card__body">

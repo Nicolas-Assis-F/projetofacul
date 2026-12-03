@@ -33,6 +33,10 @@ export class Product {
   @Column({ type: "decimal", precision: 10, scale: 2, default: 0, transformer: decimalTransformer })
   price!: number;
 
+  /** Caminho do site (/images/...) ou URL http(s) da foto. */
+  @Column({ type: "varchar", length: 500, nullable: true })
+  imageUrl!: string | null;
+
   @Column({ type: "int" })
   productSituationId!: number;
 

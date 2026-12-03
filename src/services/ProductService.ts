@@ -8,7 +8,7 @@ import { slugify } from "../lib/slug";
 
 type ProductInput = Pick<
   Product,
-  "name" | "slug" | "description" | "price" | "productSituationId" | "productCategoryId"
+  "name" | "slug" | "description" | "price" | "imageUrl" | "productSituationId" | "productCategoryId"
 >;
 
 const ORDER: Record<Sort, FindOptionsOrder<Product>> = {

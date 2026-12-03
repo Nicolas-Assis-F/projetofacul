@@ -17,6 +17,7 @@ export interface Product {
   slug: string;
   description: string | null;
   price: number;
+  imageUrl: string | null;
   productSituationId: number;
   productCategoryId: number;
   productSituation?: NamedItem;

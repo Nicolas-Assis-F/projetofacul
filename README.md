@@ -150,7 +150,7 @@ Base: `http://localhost:3000/api/v1`. Rotas marcadas com 🔒 exigem o header `A
 | GET | `/products` | Lista paginada. Parâmetros: `page`, `limit` (1–100), `search`, `categoryId`, `situationId`, `sort` (`recent`, `name`, `price_asc`, `price_desc`) |
 | GET | `/products/:id` | Produto por ID |
 | GET | `/products/slug/:slug` | Produto por slug |
-| POST 🔒 | `/products` | Cria `{ name, price, productCategoryId, productSituationId, description?, slug? }` |
+| POST 🔒 | `/products` | Cria `{ name, price, productCategoryId, productSituationId, description?, slug?, imageUrl? }` |
 | PUT 🔒 | `/products/:id` | Atualização parcial |
 | DELETE 🔒 | `/products/:id` | Exclui |
 
