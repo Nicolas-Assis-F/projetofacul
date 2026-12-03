@@ -1,29 +1,36 @@
+# Sobe tudo com um comando:  docker compose up --build
+# Acesse: http://localhost:3000   (login: admin@baiao.com / admin123)
 services:
   db:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: baiao
-      POSTGRES_PASSWORD: ${DB_PASS:?Defina DB_PASS no arquivo .env}
+      POSTGRES_PASSWORD: ${DB_PASS:-baiao_dev}
       POSTGRES_DB: baiao_db
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U baiao -d baiao_db"]
-      interval: 5s
+      interval: 3s
       timeout: 5s
-      retries: 10
+      retries: 20
+
   api:
     build: .
     ports:
-      - "${PORT:-3000}:3000"
+      - "${APP_PORT:-3000}:3000"
     environment:
       DB_HOST: db
       DB_USER: baiao
-      DB_PASS: ${DB_PASS:?Defina DB_PASS no arquivo .env}
+      DB_PASS: ${DB_PASS:-baiao_dev}
       DB_NAME: baiao_db
+      JWT_SECRET: ${JWT_SECRET:-baiao-docker-demo-secret-0123456789}
+      SHOW_RECOVERY_TOKEN: "true"
+      SEED_DEMO: "true"
       CORS_ORIGIN: ${CORS_ORIGIN:-}
     depends_on:
       db:
         condition: service_healthy
+
 volumes:
   postgres-data:

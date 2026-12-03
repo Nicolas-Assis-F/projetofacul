@@ -13,7 +13,7 @@ export class ProductSituation {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ type: "varchar", length: 100 })
+  @Column({ type: "varchar", length: 255 })
   name!: string;
 
   @CreateDateColumn()

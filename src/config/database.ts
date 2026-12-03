@@ -20,7 +20,7 @@ export const AppDataSource = new DataSource({
   password: process.env.DB_PASS || "postgres",
   database: process.env.DB_NAME || "baiao_db",
   synchronize: false,
-  logging: process.env.NODE_ENV === "development",
+  logging: process.env.DB_LOGGING === "true",
   entities: [Situation, User, ProductCategory, ProductSituation, Product],
   migrations: [path.join(__dirname, "..", "migrations", "*{.ts,.js}")],
   subscribers: [],
