@@ -12,12 +12,12 @@ import { ConfirmDialog, Modal } from "../../components/Modal";
 import { Field } from "../../components/Field";
 import { Badge } from "../../components/Badge";
 import { EmptyState } from "../../components/EmptyState";
-import { ProductArt } from "../../components/ProductArt";
+import { ProductPhoto } from "../../components/ProductPhoto";
 
 interface FormState {
-  name: string; slug: string; description: string; price: string; productCategoryId: string; productSituationId: string;
+  name: string; slug: string; description: string; price: string; imageUrl: string; productCategoryId: string; productSituationId: string;
 }
-const EMPTY: FormState = { name: "", slug: "", description: "", price: "", productCategoryId: "", productSituationId: "" };
+const EMPTY: FormState = { name: "", slug: "", description: "", price: "", imageUrl: "", productCategoryId: "", productSituationId: "" };
 
 export function AdminProducts() {
   useDocumentTitle("Produtos · Painel");
@@ -48,6 +48,7 @@ export function AdminProducts() {
     if (editing === "new") setForm(EMPTY);
     else if (editing) setForm({
       name: editing.name, slug: editing.slug, description: editing.description ?? "", price: String(editing.price),
+      imageUrl: editing.imageUrl ?? "",
       productCategoryId: String(editing.productCategoryId), productSituationId: String(editing.productSituationId),
     });
     setError(null);
@@ -65,6 +66,7 @@ export function AdminProducts() {
       name: form.name,
       ...(form.slug.trim() ? { slug: form.slug.trim() } : {}),
       description: form.description,
+      imageUrl: form.imageUrl.trim(),
       price: form.price === "" ? NaN : Number(form.price.replace(",", ".")),
       productCategoryId: Number(form.productCategoryId) || undefined,
       productSituationId: Number(form.productSituationId) || undefined,
@@ -127,7 +129,7 @@ export function AdminProducts() {
                 <tr key={p.id}>
                   <td data-label="Produto">
                     <div className="table__product">
-                      <ProductArt category={p.productCategory?.name} name={p.name} size="sm" />
+                      <ProductPhoto name={p.name} category={p.productCategory?.name} slug={p.slug} imageUrl={p.imageUrl} size="sm" alt="" />
                       <div><strong>{p.name}</strong><code className="muted">/{p.slug}</code></div>
                     </div>
                   </td>
@@ -183,6 +185,12 @@ export function AdminProducts() {
               )}
             </Field>
           </div>
+          <Field label="Foto" error={fieldError("imageUrl")} hint="Caminho do site, como /images/products/cafe.jpg, ou um link http(s). Vazio mostra o ícone.">
+            {(id) => <input id={id} value={form.imageUrl} onChange={set("imageUrl")} placeholder="/images/products/cafe.jpg" maxLength={500} />}
+          </Field>
+          {form.imageUrl.trim() && (
+            <img className="image-preview" src={form.imageUrl.trim()} alt="" />
+          )}
           <Field label="Descrição" error={fieldError("description")}>
             {(id) => <textarea id={id} rows={4} value={form.description} onChange={set("description")} maxLength={5000} />}
           </Field>

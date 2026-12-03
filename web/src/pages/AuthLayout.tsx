@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Logo } from "../components/Logo";
-import { ProductArt } from "../components/ProductArt";
+import { AUTH_SHOTS, demoProductImage } from "../lib/productImages";
 
 export function AuthLayout({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
@@ -8,10 +8,7 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
       <aside className="auth__aside" aria-hidden>
         <Logo />
         <div className="auth__art">
-          <ProductArt category="Eletrônicos" name="fone" size="lg" />
-          <ProductArt category="Alimentos" name="cafe" size="lg" />
-          <ProductArt category="Esportes" name="bola" size="lg" />
-          <ProductArt category="Casa" name="vaso" size="lg" />
+          {AUTH_SHOTS.map((shot) => <img key={shot.slug} className="photo" src={demoProductImage(shot.slug)} alt="" />)}
         </div>
         <p>Gerencie o catálogo, acompanhe indicadores e mantenha os cadastros em dia.</p>
       </aside>

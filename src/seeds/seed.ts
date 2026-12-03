@@ -78,8 +78,10 @@ async function seed(): Promise<void> {
     const products = AppDataSource.getRepository(Product);
     if ((await products.count()) === 0) {
       for (const [name, description, price, category, situation] of DEMO_PRODUCTS) {
+        const slug = slugify(name);
         await products.save(products.create({
-          name, description, price, slug: slugify(name),
+          name, description, price, slug,
+          imageUrl: `/images/products/${slug}.jpg`,
           productCategoryId: categories.get(category)!,
           productSituationId: productSituations.get(situation)!,
         }));

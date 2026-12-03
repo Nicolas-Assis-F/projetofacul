@@ -6,6 +6,7 @@ import { useCatalogs, useDocumentTitle } from "../lib/hooks";
 import type { Paginated, Product } from "../lib/types";
 import { ProductCard, ProductCardSkeleton } from "../components/ProductCard";
 import { ProductArt } from "../components/ProductArt";
+import { CATEGORY_IMAGES, HERO_SHOTS, demoProductImage } from "../lib/productImages";
 
 export function Home() {
   useDocumentTitle("Início");
@@ -44,10 +45,13 @@ export function Home() {
               <div><strong><ShieldCheck size={22} /></strong><span>login seguro (JWT)</span></div>
             </div>
           </div>
-          <div className="hero__art" aria-hidden>
-            <div className="hero__tile hero__tile--a"><ProductArt category="Alimentos" name="cafe" size="lg" /></div>
-            <div className="hero__tile hero__tile--b"><ProductArt category="Eletrônicos" name="fone" size="lg" /></div>
-            <div className="hero__tile hero__tile--c"><ProductArt category="Casa" name="vaso" size="lg" /></div>
+          <div className="hero__art">
+            {HERO_SHOTS.map((shot, index) => (
+              <Link key={shot.slug} to={`/produto/${shot.slug}`} className={`hero__tile hero__tile--${["a", "b", "c"][index]}`} aria-label={shot.name}>
+                <img src={demoProductImage(shot.slug)} alt="" />
+                <span className="hero__caption">{shot.name}</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -59,8 +63,10 @@ export function Home() {
           </div>
           <div className="categories">
             {catalogs.productCategories.map((c) => (
-              <Link key={c.id} to={`/produtos?categoria=${c.id}`} className="category">
-                <ProductArt category={c.name} name={c.name} size="sm" />
+              <Link key={c.id} to={`/produtos?categoria=${c.id}`} className={CATEGORY_IMAGES[c.name] ? "category" : "category category--plain"}>
+                {CATEGORY_IMAGES[c.name]
+                  ? <img className="category__photo" src={CATEGORY_IMAGES[c.name]} alt="" />
+                  : <ProductArt category={c.name} name={c.name} size="sm" />}
                 <span>{c.name}</span>
                 <ArrowRight size={16} className="category__arrow" />
               </Link>
